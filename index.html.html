@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مين أنا؟ لعبة التخمين</title>
+<meta name="claude:search" content="لعبة تخمين عربية بثلاثة مستويات سهل ومتوسط وصعب، وتختار نوع الأسئلة من عشر فئات مثل دول ومدن وأكلات وحيوانات ومعالم ومهن. السهل ١٢ سؤال والمتوسط ٢٤ والصعب ٥٠ سؤال خلال ثلاثين دقيقة بتلميحات وخيارات متنوعة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e8f5f2; --ink:#0d2b3e; --panel:#fff; --edge:#0d2b3e; --orange:#ff6b35; --blue:#2a6fdb; --sun:#ffd166; --good:#1f9d6b; --bad:#d64545; --muted:#52707f;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1c2a; --ink:#e8f5f2; --panel:#12303f; --edge:#e8f5f2; --orange:#ff8a5c; --blue:#6aa0ff; --good:#3ddb9b; --bad:#ff7b7b; --muted:#9bb8c6; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#0b1c2a; --ink:#e8f5f2; --panel:#12303f; --edge:#e8f5f2; --orange:#ff8a5c; --blue:#6aa0ff; --good:#3ddb9b; --bad:#ff7b7b; --muted:#9bb8c6; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Geeza Pro",sans-serif;font-size:18px;line-height:1.7}
+main{max-width:480px;margin:0 auto;padding:30px 18px 60px}
+h1{font-size:clamp(38px,11vw,56px);font-weight:800;margin:0;text-align:center;line-height:1.15}
+.sub{text-align:center;color:var(--muted);margin:8px 0 26px}
+.screen{display:none}.screen.on{display:block}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat{font:inherit;font-weight:800;font-size:20px;color:var(--ink);background:var(--panel);border:3px solid var(--edge);border-bottom-width:7px;border-radius:18px;padding:18px 8px 12px;cursor:pointer}
+.cat .e{display:block;font-size:46px;line-height:1.2}
+.cat.mix{grid-column:1/-1;background:var(--sun);color:#0d2b3e}
+.cat:active{transform:translateY(3px);border-bottom-width:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:600}
+.prog{height:10px;border:2px solid var(--edge);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:var(--orange)}
+.q{background:var(--panel);border:3px solid var(--edge);border-radius:18px;padding:20px;text-align:center}
+.big{font-size:76px;line-height:1.1;margin:0 0 6px}
+.who{font-weight:800;font-size:22px;margin:0 0 10px}
+.hints{list-style:none;margin:0;padding:0}
+.hints li{background:var(--bg);border-radius:10px;padding:6px 12px;margin-bottom:8px;text-align:right}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.pts{color:var(--muted);font-size:16px}
+.small{font:inherit;font-weight:600;color:var(--ink);background:var(--sun);border:3px solid var(--edge);border-radius:10px;padding:4px 14px;cursor:pointer}
+.small:disabled{opacity:.4;cursor:default}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{font:inherit;font-weight:600;font-size:19px;color:var(--ink);background:var(--panel);border:3px solid var(--edge);border-radius:12px;padding:12px 6px;cursor:pointer}
+.opt.right{background:var(--good);color:#06231a}
+.opt.wrong{background:var(--bad);color:#2b0808}
+.fb{min-height:32px;text-align:center;font-weight:800;margin:14px 0 4px}
+.next{display:none;width:100%;font:inherit;font-weight:800;font-size:20px;color:#fff;background:var(--blue);border:3px solid var(--edge);border-bottom-width:6px;border-radius:14px;padding:10px;cursor:pointer}
+.res{text-align:center;background:var(--panel);border:3px solid var(--edge);border-radius:18px;padding:28px 18px}
+.res .big{font-size:84px}
+.lvl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-8px 0 22px}.lvl .small[aria-pressed="true"]{background:var(--orange);color:#fff}#tm{font-weight:800;color:var(--orange)}
+@media (prefers-reduced-motion:no-preference){.opt,.cat{transition:background .15s}}
+.cat[aria-pressed="true"]{background:var(--orange);color:#fff}
+.cats.one{grid-template-columns:1fr}
+.cat.lvb{text-align:right;display:flex;align-items:center;gap:14px;padding:14px 18px}
+.lvb .e{font-size:36px}.lvb b{display:block;font-size:22px}.lvb small{font-weight:400;color:var(--muted);font-size:15px;line-height:1.5;display:block}
+.big.nm{font-size:36px;font-weight:800}
+.opt.em{font-size:34px;padding:6px}
+.next:disabled{opacity:.4;cursor:default}
+.ph{text-align:center;margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <section class="screen on" id="lv">
+    <h1>مين أنا؟</h1>
+    <p class="sub">اختر المستوى</p>
+    <div class="cats one" id="lvs"></div>
+  </section>
+  <section class="screen" id="ct">
+    <div class="top"><button class="small" id="b1">رجوع</button><span id="lt"></span></div>
+    <h2 class="ph">اختر نوع الأسئلة</h2>
+    <p class="sub" id="ci"></p>
+    <div class="cats" id="cats"></div>
+    <button class="next" id="go" style="display:block;margin-top:18px" disabled>ابدأ</button>
+  </section>
+  <section class="screen" id="play">
+    <div class="top"><button class="small" id="back">رجوع</button><span>النقاط: <b id="sc">٠</b></span><span id="tm"></span><span id="no"></span></div>
+    <div class="prog"><i id="pg"></i></div>
+    <div class="q">
+      <p class="big" id="em">❓</p>
+      <p class="who" id="cn"></p>
+      <ul class="hints" id="hl"></ul>
+      <div class="row"><span class="pts" id="pt"></span><button class="small" id="hb">تلميح إضافي</button></div>
+    </div>
+    <div class="opts" id="op"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="next" id="nx">التالي</button>
+  </section>
+  <section class="screen" id="end">
+    <div class="res"><p class="big" id="re"></p><h1 id="rt" style="font-size:34px"></h1><p id="rp"></p>
+    <button class="next" id="again" style="display:block;margin-top:18px">العب مرة ثانية</button>
+    <button class="small" id="home2" style="margin-top:12px">غيّر المستوى</button></div>
+  </section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ar=function(n){return String(n).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[c]})};
+var D={
+ "دول":{e:"🌍",i:[
+  ["اليابان","🇯🇵","عاصمتها طوكيو","مشهورة بالسوشي والأنمي","علمها دائرة حمراء على خلفية بيضاء"],
+  ["مصر","🇪🇬","يمر فيها نهر النيل","فيها الأهرامات","عاصمتها القاهرة"],
+  ["البرازيل","🇧🇷","أكبر دول أمريكا الجنوبية","لغتها البرتغالية","مشهورة بكرة القدم والكرنفال"],
+  ["إيطاليا","🇮🇹","شكلها على الخريطة مثل الجزمة","منها البيتزا والباستا","عاصمتها روما"],
+  ["تركيا","🇹🇷","فيها مدينة إسطنبول","عاصمتها أنقرة","علمها أحمر فيه هلال ونجمة"],
+  ["فرنسا","🇫🇷","عاصمتها باريس","فيها برج إيفل","مشهورة بالعطور والجبن"],
+  ["المغرب","🇲🇦","عاصمتها الرباط","فيها مدينة مراكش","تطل على المحيط الأطلسي"],
+  ["أستراليا","🇦🇺","دولة وقارة بنفس الوقت","فيها حيوان الكنغر","عاصمتها كانبرا"]]},
+ "أكلات":{e:"🍽️",i:[
+  ["كبسة","🍛","طبق رئيسي في الخليج","رز مع لحم أو دجاج","تطبخ بالبهارات"],
+  ["بيتزا","🍕","أصلها من إيطاليا","عجينة دائرية","عليها جبن وصلصة"],
+  ["سوشي","🍣","أكلة يابانية","فيها رز وسمك","تؤكل بالعيدان"],
+  ["شاورما","🌯","تقطع من سيخ يدور","تلف بالخبز","تؤكل مع الثوم"],
+  ["التمر","🌴","ثمرة من النخيل","حلوة وتكثر في رمضان","تقدم مع القهوة"],
+  ["همبرغر","🍔","ساندويتش مدور","فيه شريحة لحم","غالباً يجي مع بطاطس"],
+  ["كنافة","🥮","حلى شرقي","من عجين رفيع أو شعيرية","فوقها قطر وجبن"],
+  ["القهوة العربية","☕","تقدم في الضيافة","فيها هيل","تصب في فنجان صغير"]]},
+ "حيوانات":{e:"🦁",i:[
+  ["الجمل","🐪","يسمونه سفينة الصحراء","له سنام","يتحمل العطش"],
+  ["الأسد","🦁","ملك الغابة","الذكر له عُرف","يعيش مع مجموعة"],
+  ["الدلفين","🐬","يعيش في البحر","ذكي جداً","يتنفس الهواء"],
+  ["الصقر","🦅","طائر جارح","نظره حاد","يربى للصيد"],
+  ["الفيل","🐘","أكبر حيوان بري","له خرطوم","أذناه كبيرتان"],
+  ["البطريق","🐧","طائر ما يطير","يعيش في القطب الجنوبي","يمشي متمايل"],
+  ["الزرافة","🦒","أطول حيوان","رقبتها طويلة جداً","جلدها أصفر ببقع"],
+  ["الأخطبوط","🐙","له ثمانية أذرع","يعيش في البحر","يطلق الحبر"]]},
+ "أشياء":{e:"🎒",i:[
+  ["ساعة","⌚","تلبس في اليد","فيها عقارب","تقول لك الوقت"],
+  ["مظلة","☂️","تحميك من المطر","تفتح وتطوى","لها مقبض"],
+  ["مفتاح","🔑","تفتح به الباب","صغير ومعدني","تحطه في الجيب"],
+  ["كاميرا","📷","تلتقط الصور","فيها عدسة","أحياناً تحتاج فلاش"],
+  ["كتاب","📚","فيه صفحات","تقرأه","تلقاه في المكتبة"],
+  ["نظارة","👓","تلبس على الوجه","لها عدستان","تساعد على الرؤية"],
+  ["مصباح","💡","يضيء الغرفة","يشتغل بالكهرباء","له زر تشغيل"],
+  ["دراجة","🚲","لها عجلتان","تدفعها بقدميك","لها مقود"]]},
+ "معالم":{e:"🗼",i:[
+  ["برج إيفل","🗼","من الحديد وطوله نحو ٣٣٠ متر","بُني سنة ١٨٨٩","يطل على نهر السين"],
+  ["الأهرامات","🔺","من عجائب الدنيا السبع القديمة","بنيت قبل آلاف السنين","تقع قرب الجيزة"],
+  ["سور الصين العظيم","🧱","يمتد آلاف الكيلومترات","بُني للدفاع عن الحدود","في شمال الصين"],
+  ["الكعبة المشرفة","🕋","قبلة المسلمين","في مكة المكرمة","يطوف حولها الحجاج"],
+  ["تمثال الحرية","🗽","هدية من فرنسا","تحمل شعلة في يدها","عند مدخل ميناء نيويورك"],
+  ["برج خليفة","🏙️","أطول برج في العالم","في دبي","يزيد طوله على ٨٠٠ متر"],
+  ["الكولوسيوم","🏟️","مدرج روماني قديم","كانت تقام فيه نزالات","في روما"],
+  ["برج بيزا المائل","🏛️","مائل منذ بنائه","في مدينة بيزا","برج جرس لكنيسة"]]},
+ "علوم وفضاء":{e:"🔭",i:[
+  ["المريخ","🔴","يسمى الكوكب الأحمر","اسمه من إله الحرب عند الرومان","تُرسل له مركبات استكشاف"],
+  ["زحل","🪐","كوكب غازي كبير","سادس كواكب المجموعة الشمسية","له حلقات واضحة"],
+  ["القمر","🌙","يدور حول الأرض","يسبب المد والجزر","نزل عليه الإنسان سنة ١٩٦٩"],
+  ["الشمس","☀️","نجم","مصدر الضوء والحرارة للأرض","تدور حولها الكواكب"],
+  ["درب التبانة","🌌","اسم مجرة","تضم مجموعتنا الشمسية","شكلها حلزوني"],
+  ["الثقب الأسود","🕳️","منطقة جاذبيتها شديدة","لا يهرب منها حتى الضوء","ينتج غالباً من انهيار نجم ضخم"],
+  ["الصاروخ","🚀","يخرج من الأرض إلى الفضاء","يحرق وقوداً بقوة","يحمل الأقمار والمركبات"],
+  ["التلسكوب","🔭","يقرّب الأجرام البعيدة","يستخدمه الفلكيون","فيه عدسات أو مرايا"]]},
+ "رياضة":{e:"⚽",i:[
+  ["كرة القدم","⚽","أكثر لعبة شعبية في العالم","فريقان من ١١ لاعب","كأس العالم أشهر بطولاتها"],
+  ["كرة السلة","🏀","الهدف إدخال الكرة في حلقة","الحلقة معلقة عالياً","دوري NBA أشهر دورياتها"],
+  ["التنس","🎾","تستخدم فيها مضرب","ملعبها فيه شبكة في الوسط","ويمبلدون أشهر بطولاتها"],
+  ["السباحة","🏊","تُمارس في الماء","من أنماطها الحرة والظهر","سباقاتها في أحواض"],
+  ["الغولف","⛳","الهدف إدخال كرة صغيرة في حفرة","ملعبها عشبي واسع","يستخدم اللاعب عصي مختلفة"],
+  ["الملاكمة","🥊","رياضة قتال بالقبضات","يلبس اللاعب قفازات","تجري في حلبة"],
+  ["رفع الأثقال","🏋️","تعتمد على القوة","فيها قضيب وأقراص حديد","يرفعها اللاعب فوق رأسه"],
+  ["الفروسية","🏇","رياضة فيها الخيل","قفز وسباقات","محبوبة جداً في الخليج"]]},
+ "مدن":{e:"🏙️",i:[
+  ["الرياض","🏙️","عاصمة المملكة العربية السعودية","فيها برج المملكة","تقع في قلب نجد"],
+  ["دبي","🌆","من إمارات الإمارات العربية المتحدة","فيها برج خليفة","مشهورة بالتسوق والسياحة"],
+  ["القاهرة","🕌","عاصمة مصر","يشقها نهر النيل","تسمى مدينة الألف مئذنة"],
+  ["إسطنبول","🌉","مدينة تقع بين قارتين","يمر فيها مضيق البوسفور","فيها مسجد آيا صوفيا"],
+  ["باريس","🥖","عاصمة فرنسا","تسمى مدينة النور","يمر فيها نهر السين"],
+  ["لندن","🎡","عاصمة بريطانيا","فيها ساعة بيج بن","يمر فيها نهر التايمز"],
+  ["طوكيو","🗾","عاصمة اليابان","من أكبر مدن العالم سكاناً","تجمع بين الأبراج والمعابد"],
+  ["نيويورك","🚕","أكبر مدن أمريكا سكاناً","فيها حي مانهاتن","تسمى المدينة التي لا تنام"]]},
+ "مهن":{e:"🩺",i:[
+  ["الطبيب","🩺","يعالج المرضى","يعمل في مستشفى أو عيادة","يكتب وصفات الدواء"],
+  ["المهندس","📐","يصمم ويخطط المشاريع","يستخدم الرسم والحسابات","قد يشرف على بناء الجسور"],
+  ["الطيار","✈️","يقود الطائرة","يتواصل مع برج المراقبة","يلبس بدلة رسمية غالباً"],
+  ["المعلم","✏️","يشرح الدروس","يعمل في مدرسة","يصحح الاختبارات"],
+  ["الطباخ","🍳","يحضر الأطباق","يشتغل في مطبخ","يلبس قبعة بيضاء طويلة"],
+  ["رجل الإطفاء","🧯","يطفئ الحرائق","يلبس خوذة وبدلة خاصة","يستخدم خرطوماً وسلماً طويلاً"],
+  ["الصيدلي","💊","يصرف الأدوية","يعمل في صيدلية","يشرح طريقة تناول الدواء"],
+  ["المصور","📸","يلتقط الصور","يستخدم كاميرا وإضاءة","قد يغطي الأعراس والأحداث"]]},
+ "طبيعة":{e:"🌿",i:[
+  ["الصحراء","🏜️","مساحات رملية واسعة","قليلة الأمطار","فيها كثبان"],
+  ["البحر","🌊","ماء مالح","فيه أسماك وشعاب","له أمواج ومد وجزر"],
+  ["الجبل","⛰️","ارتفاعه كبير عن الأرض","قد تكسو قمته الثلوج","يتسلقه المغامرون"],
+  ["البركان","🌋","فيه فوهة","يقذف الحمم والرماد","قد ينفجر فجأة"],
+  ["قوس قزح","🌈","يظهر بعد المطر","فيه سبعة ألوان","ينتج عن انكسار الضوء"],
+  ["الغابة","🌲","أشجار كثيرة متقاربة","مأوى لحيوانات كثيرة","يسمونها رئة الأرض"],
+  ["الشلال","💦","ماء يسقط من مكان عال","له صوت قوي","يتشكل في الأنهار"],
+  ["العاصفة","⛈️","رياح قوية","غالباً معها رعد وبرق","تسبقها غيوم داكنة"]]}
+};
+var all=[];Object.keys(D).forEach(function(k){D[k].i.forEach(function(x){all.push({n:x[0],e:x[1],h:x.slice(2),c:k})})});
+var shuffle=function(a){return a.slice().sort(function(){return Math.random()-.5})};
+var LV={easy:{n:12,o:3,t:["e","h"]},mid:{n:24,o:3,t:["h","r"]},hard:{n:50,o:5,t:["h","r","h"],s:1800}};
+var NM={easy:"سهل",mid:"متوسط",hard:"صعب"};
+var lk,sel=[],q,idx,score,mx,lvl,done,timer,left;
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id===id)})}
+[["easy","🟢","سهل","١٢ سؤال بتلميحات كاملة وبدون وقت"],["mid","🟡","متوسط","٢٤ سؤال، تلميح واحد والباقي تطلبه"],["hard","🔴","صعب","٥٠ سؤال خلال ٣٠ دقيقة، ٦ خيارات ونقاط مضاعفة"]].forEach(function(l){
+  var b=document.createElement("button");b.className="cat lvb";
+  b.innerHTML='<span class="e">'+l[1]+'</span><span><b>'+l[2]+'</b><small>'+l[3]+'</small></span>';
+  b.addEventListener("click",function(){lk=l[0];$("lt").textContent="المستوى: "+l[2];show("ct");refresh()});
+  $("lvs").appendChild(b);
+});
+var cb=[];
+Object.keys(D).forEach(function(k){
+  var b=document.createElement("button");b.className="cat";b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="e">'+D[k].e+'</span>'+k;
+  b.addEventListener("click",function(){var i=sel.indexOf(k);if(i>-1)sel.splice(i,1);else sel.push(k);refresh()});
+  $("cats").appendChild(b);cb.push([k,b]);
+});
+var al=document.createElement("button");al.className="cat mix";al.setAttribute("aria-pressed","false");
+al.innerHTML='<span class="e">🎲</span>الكل';
+al.addEventListener("click",function(){sel=sel.length===cb.length?[]:cb.map(function(x){return x[0]});refresh()});
+$("cats").appendChild(al);
+function refresh(){
+  cb.forEach(function(x){x[1].setAttribute("aria-pressed",sel.indexOf(x[0])>-1?"true":"false")});
+  al.setAttribute("aria-pressed",sel.length===cb.length?"true":"false");
+  $("go").disabled=!sel.length;
+  $("ci").textContent=sel.length?"اخترت "+ar(sel.length)+" من "+ar(cb.length):"اختر نوعاً واحداً أو أكثر";
+}
+function pts(o,full){var d=lk==="hard"?2:1;if(lk==="easy")return 1;return o.t==="h"?(full?3:4-lvl)*d:2*d}
+function tick(){var m=Math.floor(left/60),s=left%60;$("tm").textContent="⏱ "+ar(m)+":"+ar(s<10?"0"+s:s)}
+function start(){
+  var pool=all.filter(function(x){return sel.indexOf(x.c)>-1}),L=LV[lk],list=[];
+  while(list.length<L.n)shuffle(pool).forEach(function(it){if(list.length<L.n)list.push(it)});
+  mx=0;
+  q=list.map(function(it){var o={it:it,t:L.t[Math.floor(Math.random()*L.t.length)]};o.m=pts(o,1);mx+=o.m;return o});
+  idx=0;score=0;$("sc").textContent="٠";clearInterval(timer);$("tm").textContent="";show("play");
+  if(L.s){left=L.s;tick();timer=setInterval(function(){left--;tick();if(left<=0)finish("انتهى الوقت ⏰")},1000)}
+  ask();
+}
+function ask(){
+  var o=q[idx],it=o.it;
+  lvl=lk==="easy"?3:1;done=false;
+  $("no").textContent=ar(idx+1)+" / "+ar(q.length);
+  $("pg").style.width=(idx/q.length*100)+"%";
+  $("fb").textContent="";$("nx").style.display="none";
+  $("em").textContent=o.t==="e"?it.e:o.t==="r"?it.n:"❓";
+  $("em").className="big"+(o.t==="r"?" nm":"");
+  $("cn").textContent=o.t==="e"?"وش هذا؟":o.t==="r"?"وش الرمز المناسب؟":(sel.length>1&&lk!=="hard"?"الفئة: "+it.c:"");
+  hints();
+  var pool=all.filter(function(x){return x.c===it.c&&x.n!==it.n});
+  var box=$("op");box.innerHTML="";
+  shuffle(shuffle(pool).slice(0,LV[lk].o).concat(it)).forEach(function(x){
+    var b=document.createElement("button");b.className="opt"+(o.t==="r"?" em":"");
+    b.textContent=o.t==="r"?x.e:x.n;
+    b.addEventListener("click",function(){pick(b)});box.appendChild(b);
+  });
+}
+function hints(){
+  var o=q[idx],l=$("hl"),h=o.t==="h";l.innerHTML="";
+  if(h)for(var i=0;i<lvl;i++){var li=document.createElement("li");li.textContent=o.it.h[i];l.appendChild(li)}
+  $("hb").style.display=(h&&lk!=="easy"&&lvl<3&&!done)?"inline-block":"none";
+  $("pt").textContent=(h&&lk!=="easy")?"تكسب "+ar(pts(o))+" نقاط":"";
+}
+$("hb").addEventListener("click",function(){if(!done&&lvl<3){lvl++;hints()}});
+function pick(b){
+  if(done)return;done=true;
+  var o=q[idx],it=o.it,ans=o.t==="r"?it.e:it.n;
+  hints();
+  if(o.t==="h")$("em").textContent=it.e;
+  document.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(x.textContent===ans)x.classList.add("right")});
+  if(b.textContent===ans){var p=pts(o);score+=p;$("sc").textContent=ar(score);$("fb").textContent="صح! +"+ar(p)}
+  else{b.classList.add("wrong");$("fb").textContent="الجواب: "+it.n}
+  $("nx").style.display="block";$("nx").textContent=idx===q.length-1?"النتيجة":"التالي";
+}
+$("nx").addEventListener("click",function(){idx++;if(idx<q.length)ask();else finish()});
+function finish(msg){
+  clearInterval(timer);
+  var r=score/mx,n=Math.min(idx+(done?1:0),q.length);
+  $("re").textContent=r>.8?"🏆":r>.5?"👏":"💪";
+  $("rt").textContent="جمعت "+ar(score)+" من "+ar(mx);
+  $("rp").textContent=(msg?msg+" ":"")+"المستوى "+NM[lk]+"، وأجبت على "+ar(n)+" سؤال. "+(r>.8?"ما شاء الله، خبير!":r>.5?"أداء حلو!":"جرّب مرة ثانية.");
+  show("end");
+}
+$("go").addEventListener("click",start);
+$("again").addEventListener("click",start);
+$("home2").addEventListener("click",function(){sel=[];show("lv")});
+$("b1").addEventListener("click",function(){show("lv")});
+$("back").addEventListener("click",function(){clearInterval(timer);show("ct")});
+})();
+</script>
+</body>
+</html>
