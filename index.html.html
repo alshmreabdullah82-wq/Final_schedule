@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول الاختبارات النهائية</title>
+<meta name="claude:search" content="جدول اختبارات نهائية لطالب في كلية العلوم بجامعة الجوف، تخصص الأحياء في سكاكا. يعرض أربعة مقررات مرتبة بالتاريخ الهجري والميلادي مع الوقت والقاعة، وزر لتحديد المادة كمنجزة. تصميم فاتح بالأبيض والأخضر.">
+<style>
+:root{
+  --bg:#f4fbf6; --surface:#ffffff; --ink:#2f4a3a; --muted:#7a9484;
+  --green:#4caf7d; --green-soft:#e3f5ea; --line:#d5ecdd;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+header h1{font-size:1.7rem;margin:0 0 4px}
+header p{margin:0;color:var(--muted)}
+.student{margin:20px 0 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--green);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 20px}
+.student b{color:var(--muted);font-weight:400;font-size:.9rem;display:block}
+.student span{font-weight:700}
+.progress{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+.progress strong{color:var(--green)}
+.exam{display:grid;grid-template-columns:120px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.date{background:var(--green-soft);padding:14px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.date .day{font-weight:700;font-size:1.05rem}
+.date .greg{font-size:1.25rem;font-weight:700;color:var(--green);line-height:1.3;margin:4px 0}
+.date .hij{font-size:.85rem;color:var(--muted)}
+.info{padding:14px 16px}
+.info h2{margin:0;font-size:1.15rem}
+.code{color:var(--green);font-weight:700;font-size:.9rem;direction:ltr;display:inline-block}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;margin-top:10px;font-size:.92rem}
+.meta b{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+.done-btn{margin-top:14px;font:inherit;font-size:.95rem;padding:8px 16px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+.done-btn:focus-visible{outline:3px solid #a8e0bf;outline-offset:2px}
+.exam.done{background:#f7fcf9}
+.exam.done .info h2{text-decoration:line-through;color:var(--muted)}
+.exam.done .date{background:#eef8f2}
+.exam.done .done-btn{background:var(--green);color:#fff}
+.note{color:var(--muted);font-size:.85rem;margin-top:20px}
+@media (max-width:480px){
+  .exam{grid-template-columns:1fr}
+  .date{flex-direction:row;gap:12px;justify-content:flex-start;align-items:baseline;padding:10px 16px}
+  .date .greg{font-size:1.1rem;margin:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>جدول الاختبارات النهائية</h1>
+    <p>جامعة الجوف – عمادة القبول والتسجيل</p>
+  </header>
+
+  <section class="student" aria-label="بيانات الطالب">
+    <div><b>اسم الطالب</b><span>عبدالله بن وليد بن علي البديوي</span></div>
+    <div><b>رقم الطالب</b><span>471100385</span></div>
+    <div><b>الكلية</b><span>كلية العلوم</span></div>
+    <div><b>التخصص</b><span>الأحياء بسكاكا</span></div>
+  </section>
+
+  <p class="progress" id="progress"></p>
+
+  <article class="exam" data-id="CHM1213">
+    <div class="date"><div class="day">الثلاثاء</div><div class="greg">22 ديسمبر 2026</div><div class="hij">13 رجب 1448هـ</div></div>
+    <div class="info">
+      <h2>كيمياء عضوية</h2><span class="code">CHM 1213</span>
+      <div class="meta">
+        <div><b>الوقت</b>11:00 – 13:00</div>
+        <div><b>القاعة</b>كلية العلوم – قاعة F 63</div>
+        <div><b>الشعبة</b>390 (محاضرة)</div>
+        <div><b>المقر</b>المقر الرئيسي بسكاكا</div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">اختبرتها</button>
+    </div>
+  </article>
+
+  <article class="exam" data-id="BIO1211">
+    <div class="date"><div class="day">الأحد</div><div class="greg">27 ديسمبر 2026</div><div class="hij">18 رجب 1448هـ</div></div>
+    <div class="info">
+      <h2>علم الحيوان العام</h2><span class="code">BIO 1211</span>
+      <div class="meta">
+        <div><b>الوقت</b>11:00 – 13:00</div>
+        <div><b>القاعة</b>كلية العلوم – قاعة G 124</div>
+        <div><b>الشعبة</b>347 (محاضرة)</div>
+        <div><b>المقر</b>المقر الرئيسي بسكاكا</div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">اختبرتها</button>
+    </div>
+  </article>
+
+  <article class="exam" data-id="BIO1221">
+    <div class="date"><div class="day">الثلاثاء</div><div class="greg">29 ديسمبر 2026</div><div class="hij">20 رجب 1448هـ</div></div>
+    <div class="info">
+      <h2>علم النبات العام</h2><span class="code">BIO 1221</span>
+      <div class="meta">
+        <div><b>الوقت</b>11:00 – 13:00</div>
+        <div><b>القاعة</b>كلية العلوم – قاعة G 124</div>
+        <div><b>الشعبة</b>354 (محاضرة)</div>
+        <div><b>المقر</b>المقر الرئيسي بسكاكا</div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">اختبرتها</button>
+    </div>
+  </article>
+
+  <article class="exam" data-id="BIO1231">
+    <div class="date"><div class="day">الخميس</div><div class="greg">31 ديسمبر 2026</div><div class="hij">22 رجب 1448هـ</div></div>
+    <div class="info">
+      <h2>علم الأحياء الدقيقة</h2><span class="code">BIO 1231</span>
+      <div class="meta">
+        <div><b>الوقت</b>11:00 – 13:00</div>
+        <div><b>القاعة</b>كلية العلوم – قاعة G 124</div>
+        <div><b>الشعبة</b>386 (محاضرة)</div>
+        <div><b>المقر</b>المقر الرئيسي بسكاكا</div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">اختبرتها</button>
+    </div>
+  </article>
+
+  <p class="note">التواريخ الميلادية محسوبة من التواريخ الهجرية في الجدول الأصلي، وقد تختلف بيوم واحد حسب رؤية الهلال. اعتمد دائمًا على جدول البوابة الإلكترونية.</p>
+</main>
+<script>
+(function(){
+  var KEY='exam-done-v1', done={};
+  try{ done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ done={}; }
+  var cards=document.querySelectorAll('.exam');
+  function render(){
+    var n=0;
+    cards.forEach(function(c){
+      var on=!!done[c.dataset.id], b=c.querySelector('.done-btn');
+      c.classList.toggle('done',on);
+      b.setAttribute('aria-pressed',on);
+      b.textContent=on?'✓ تم الاختبار':'اختبرتها';
+      if(on)n++;
+    });
+    document.getElementById('progress').innerHTML='أنجزت <strong>'+n+'</strong> من '+cards.length+' اختبارات';
+  }
+  cards.forEach(function(c){
+    c.querySelector('.done-btn').addEventListener('click',function(){
+      done[c.dataset.id]=!done[c.dataset.id];
+      try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
